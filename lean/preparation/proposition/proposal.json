@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $\\varepsilon>0$, does there exist a real constant $C_\\varepsilon>0$ such that every triple satisfying the assumptions obeys",
+      "id": "quantifiers-en",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧\n    ∀ a b c : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数 $\\varepsilon>0$，是否都存在实常数 $C_\\varepsilon>0$，使满足下列假设的每一组三元组都有",
+      "id": "quantifiers-zh",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧\n    ∀ a b c : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $a,b,c$ are nonzero, $a+b+c=0$, and $\\gcd(|a|,|b|,|c|)=1$. Under the sum condition, this is equivalent to pairwise coprimality.",
+      "id": "triple-en",
+      "lean_fragment": "∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 →\n      Nat.gcd (Nat.gcd a.natAbs b.natAbs) c.natAbs = 1 →\n      a + b + c = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a,b,c$ 为非零整数，满足 $a+b+c=0$ 和 $\\gcd(|a|,|b|,|c|)=1$。在和为零的条件下，三个数的最大公因数为一等价于两两互素。",
+      "id": "triple-zh",
+      "lean_fragment": "∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 →\n      Nat.gcd (Nat.gcd a.natAbs b.natAbs) c.natAbs = 1 →\n      a + b + c = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, $\\operatorname{rad}(n)=\\prod_{p\\mid n,\\ p\\ \\mathrm{prime}}p$, with $\\operatorname{rad}(1)=1$.",
+      "id": "radical-en",
+      "lean_fragment": "let radical : ℕ := (a * b * c).natAbs.primeFactors.prod id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n$，定义 $\\operatorname{rad}(n)=\\prod_{p\\mid n,\\ p\\ \\mathrm{prime}}p$，并取 $\\operatorname{rad}(1)=1$。",
+      "id": "radical-zh",
+      "lean_fragment": "let radical : ℕ := (a * b * c).natAbs.primeFactors.prod id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$",
+      "id": "height-bound",
+      "lean_fragment": "let height : ℕ := max (max a.natAbs b.natAbs) c.natAbs\n      let radical : ℕ := (a * b * c).natAbs.primeFactors.prod id\n      (height : ℝ) ≤ C * Real.rpow (radical : ℝ) (1 + ε)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records the full signed-integer conjecture, including a constant that works for every admissible triple at each positive exponent increment.",
+      "credit": "David Masser and Joseph Oesterlé discussed the conjecture in 1985. Oesterlé recorded it as Conjecture 3 in his 1988 Bourbaki exposé. Later bounds and disputed proof claims are cited in their documented roles.",
+      "motivation": "The conjecture asks how large the product of the distinct prime factors of the two summands and their sum must be. A uniform bound links this question to conductor estimates for elliptic curves.",
+      "statement": "For every real $\\varepsilon>0$, does there exist a real constant $C_\\varepsilon>0$ such that every triple satisfying the assumptions obeys\n$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$\nThe constant may depend on $\\varepsilon$ and is uniform over the triples.",
+      "title": "The abc conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题完整记录带符号整数版本。每个正实数 ε 对应一个适用于所有合格三元组的常数。",
+      "credit": "David Masser 与 Joseph Oesterlé 于 1985 年讨论该猜想。Oesterlé 在 1988 年刊载的布尔巴基报告中将其列为猜想 3。后续界与有争议的证明主张各有文献出处。",
+      "motivation": "猜想问两个正整数及其和的乘积，其不同素因子的乘积至少有多大。这个统一估计与椭圆曲线的导子估计相联系。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否都存在实常数 $C_\\varepsilon>0$，使满足下列假设的每一组三元组都有\n$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$\n常数可以依赖于 $\\varepsilon$，且对所有这些三元组统一适用。",
+      "title": "abc 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-071334-962A-AbcConjecture",
+  "review_scope": {
+    "boundary_cases": "排除零项与非正的 ε、C。允许有负号、重复的单位值及结论等号。rad(1) 为一。",
+    "correspondence": {
+      "conclusion": "每个正实数 ε 对应一个正实常数 C，使所有合格三元组的高至多为 C 乘根基的 1 + ε 次幂。",
+      "correspondence": "按原刊顺序核对 ε、C 与三元组的量词。用 natAbs、Nat.gcd、primeFactors.prod id、max 和 Real.rpow 对应各个数学对象。",
+      "definitions": "§ I.1 第 167 页的根基是不同素因子的乘积。三个绝对值的有限上确界就是最大值。",
+      "hypotheses": "非零整数，和为零，三数最大公因数为一。在零和条件下等价于两两互素。",
+      "reviewer": "site-review-bS1zZIlPiITayROXt818OciwQwyGQ0omEtQAUTyyIIs",
+      "scope": "覆盖原刊带符号整数猜想及等价的正整数读法。固定 Formal Conjectures 的 ABC.lean 提供开放目标的范围对照。",
+      "source_statement": "Oesterlé，§ I.3，印刷第 169 页（PDF 第 6 页），猜想 3，式 (14?)。"
+    },
+    "dependencies": "固定 Target.lean 导入 Mathlib，仅定义闭合命题。对应关系采用源码审读，目标准入由题仓 CI 验证。",
+    "domains": "ε 与 C 属于实数。a、b、c 属于整数。高、根基及最大公因数先在自然数中取值。",
+    "nonvacuity": "(1,1,−2) 符合各项三元组假设，对应正整数例 (1,1,2)。",
+    "preparer": "site-publication-75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
+    "reviewer": "site-review-bS1zZIlPiITayROXt818OciwQwyGQ0omEtQAUTyyIIs",
+    "source_sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
+    "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Masser",
+      "Joseph Oesterlé"
+    ],
+    "locator": "Oesterlé, Séminaire Bourbaki, exposé 694 (1988), § I.3, printed p. 169, Conjecture 3, inequality (14?). Radical defined in § I.1, printed p. 167.",
+    "path": "README.md",
+    "prior_credit": "Oesterlé attributes the conjecture to his 1985 discussion with David Masser. Stewart and Tijdeman's 1986 article gives upper and lower bounds for the positive-integer problem. Mochizuki's IUT IV claims the classical conjecture as a special case. Scholze and Stix dispute the underlying argument in IUT III, and Mochizuki rejects their objection. Joshi's 2025 revision presents another claimed argument.",
+    "revision": "75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
+    "sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df"
+  },
+  "source_digest": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
+  "sources": {
+    "README.md": {
+      "sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧\n    ∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 →\n      Nat.gcd (Nat.gcd a.natAbs b.natAbs) c.natAbs = 1 →\n      a + b + c = 0 →\n      let height : ℕ := max (max a.natAbs b.natAbs) c.natAbs\n      let radical : ℕ := (a * b * c).natAbs.primeFactors.prod id\n      (height : ℝ) ≤ C * Real.rpow (radical : ℝ) (1 + ε)\n)\n",
+    "state": "preparing",
+    "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43"
+  },
+  "target_id": "proposition"
+}
