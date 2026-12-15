@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε = 0 和 C = 0 均由正性条件排除。",
+      "clause": "quantifiers-en",
+      "conclusion": "同一个 C 适用于所有合格三元组。",
+      "definitions": "C 是依赖 ε 的实常数。",
+      "dependencies": "Lean 的实数类型及实数序。",
+      "hypotheses": "ε > 0，内层三元组满足原刊的假设。",
+      "nonvacuity": "可取 ε = 1，且 (1,1,−2) 满足三元组假设。",
+      "quantifiers": "先对每个正实数 ε 取正实数 C，再量化所有三元组。",
+      "scope_and_credit": "对应 Oesterlé 第 169 页猜想 3 的首句及公式后的全称量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε = 0 和 C = 0 均由正性条件排除。",
+      "clause": "quantifiers-zh",
+      "conclusion": "同一个 C 适用于所有合格三元组。",
+      "definitions": "C 是依赖 ε 的实常数。",
+      "dependencies": "Lean 的实数类型及实数序。",
+      "hypotheses": "ε > 0，内层三元组满足原刊的假设。",
+      "nonvacuity": "可取 ε = 1，且 (1,1,−2) 满足三元组假设。",
+      "quantifiers": "先对每个正实数 ε 取正实数 C，再量化所有三元组。",
+      "scope_and_credit": "对应 Oesterlé 第 169 页猜想 3 的首句及公式后的全称量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许负数与重复的单位值，排除零项。",
+      "clause": "triple-en",
+      "conclusion": "每个满足三项前提的三元组都受统一估计约束。",
+      "definitions": "自然数绝对值上的两层 Nat.gcd 给出三数最大公因数。",
+      "dependencies": "任何整除两项的素数由零和条件也整除第三项。",
+      "hypotheses": "三项非零，三数最大公因数为一，和为零。",
+      "nonvacuity": "(1,1,−2) 的三数最大公因数为一且和为零。",
+      "quantifiers": "对所有有序整数三元组施加前提。",
+      "scope_and_credit": "对应猜想 3 的公式后一句。两两互素是这组假设下的等价表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许负数与重复的单位值，排除零项。",
+      "clause": "triple-zh",
+      "conclusion": "每个满足三项前提的三元组都受统一估计约束。",
+      "definitions": "自然数绝对值上的两层 Nat.gcd 给出三数最大公因数。",
+      "dependencies": "任何整除两项的素数由零和条件也整除第三项。",
+      "hypotheses": "三项非零，三数最大公因数为一，和为零。",
+      "nonvacuity": "(1,1,−2) 的三数最大公因数为一且和为零。",
+      "quantifiers": "对所有有序整数三元组施加前提。",
+      "scope_and_credit": "对应猜想 3 的公式后一句。两两互素是这组假设下的等价表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "rad(1) 是空积一，零和且三项非零时 |abc| ≥ 2。",
+      "clause": "radical-en",
+      "conclusion": "底数为原刊 rad(abc)，即 rad(|abc|)。",
+      "definitions": "primeFactors 给出不同素因子的有限集，prod id 将其相乘。",
+      "dependencies": "Mathlib 的 Int.natAbs、Nat.primeFactors 和有限集乘积。",
+      "hypotheses": "三项非零使 |abc| 为正整数。",
+      "nonvacuity": "(1,1,−2) 给出 rad(2) = 2。",
+      "quantifiers": "在每个合格三元组内求根基。",
+      "scope_and_credit": "对应原刊 § I.1 印刷第 167 页的非零整数根基定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "rad(1) 是空积一，零和且三项非零时 |abc| ≥ 2。",
+      "clause": "radical-zh",
+      "conclusion": "底数为原刊 rad(abc)，即 rad(|abc|)。",
+      "definitions": "primeFactors 给出不同素因子的有限集，prod id 将其相乘。",
+      "dependencies": "Mathlib 的 Int.natAbs、Nat.primeFactors 和有限集乘积。",
+      "hypotheses": "三项非零使 |abc| 为正整数。",
+      "nonvacuity": "(1,1,−2) 给出 rad(2) = 2。",
+      "quantifiers": "在每个合格三元组内求根基。",
+      "scope_and_credit": "对应原刊 § I.1 印刷第 167 页的非零整数根基定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许等号。根基为正，实幂有正底数。",
+      "clause": "height-bound",
+      "conclusion": "保留 ≤、指数 1 + ε 以及 C 与根基幂的乘积。问号来自题面的问句。",
+      "definitions": "height 是三个绝对值的最大值。根基转为实数后用 Real.rpow。",
+      "dependencies": "Mathlib 的 max、自然数到实数的强制转换和 Real.rpow。",
+      "hypotheses": "ε 和 C 为正。三元组满足非零、互素与零和条件。",
+      "nonvacuity": "(1,1,−2) 的高和根基都为 2。",
+      "quantifiers": "逐三元组使用先前选定的 C。",
+      "scope_and_credit": "对应原刊 (14?)。函数域定理 2 与导子猜想 4、4′ 提供背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4504ba1a27788ec2ca8d4bbfb4bfd12f7697af2763a95dd971764f6c47a45f8",
+  "repository": "lean4human/L4H-20261215-071334-962A-AbcConjecture",
+  "reviewer_operation": "site-review-bS1zZIlPiITayROXt818OciwQwyGQ0omEtQAUTyyIIs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Oesterlé 原刊 § I.3 第 169 页猜想 3 的整段及 § I.1 第 167 页根基定义，覆盖双语题面的量词、定义域、三个前提和 (14?) 的整条结论。任意合格带符号三元组经置换和整体变号成为 (x,y,−z)，其中 x,y,z > 0，x+y=z。互素性与根基保持，高变为 z。反之正整数三元组嵌入为 (x,y,−z)。因此同一统一估计覆盖两种读法。Lean 命题或其否定分别回答整条猜想的真或假。",
+  "source_digest": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
+  "target_id": "proposition"
+}
