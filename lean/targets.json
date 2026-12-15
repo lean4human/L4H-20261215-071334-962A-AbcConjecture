@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43",
-      "source": {
-        "revision": "75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
-        "path": "README.md",
-        "sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
-        "authors": [
-          "David Masser",
-          "Joseph Oesterlé"
-        ],
-        "locator": "Oesterlé, Séminaire Bourbaki, exposé 694 (1988), § I.3, printed p. 169, Conjecture 3, inequality (14?). Radical defined in § I.1, printed p. 167.",
-        "prior_credit": "Oesterlé attributes the conjecture to his 1985 discussion with David Masser. Stewart and Tijdeman's 1986 article gives upper and lower bounds for the positive-integer problem. Mochizuki's IUT IV claims the classical conjecture as a special case. Scholze and Stix dispute the underlying argument in IUT III, and Mochizuki rejects their objection. Joshi's 2025 revision presents another claimed argument."
-      },
       "reading": {
         "en": {
           "statement": "For every real $\\varepsilon>0$, does there exist a real constant $C_\\varepsilon>0$ such that every triple satisfying the assumptions obeys\n$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$\nThe constant may depend on $\\varepsilon$ and is uniform over the triples.",
@@ -36,7 +23,44 @@
           "title": "abc 猜想",
           "value": "猜想给出了整数加法关系对三个整数不同素因子的定量约束。Oesterlé 证明它等价于椭圆曲线的导子估计，从而把丢番图方程与椭圆曲线联系起来。固定一个 Lean 命题，便于在带符号版本和正整数版本之间核对证明或否证所解决的范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除零项与非正的 ε、C。允许有负号、重复的单位值及结论等号。rad(1) 为一。",
+        "correspondence": {
+          "conclusion": "每个正实数 ε 对应一个正实常数 C，使所有合格三元组的高至多为 C 乘根基的 1 + ε 次幂。",
+          "correspondence": "按原刊顺序核对 ε、C 与三元组的量词。用 natAbs、Nat.gcd、primeFactors.prod id、max 和 Real.rpow 对应各个数学对象。",
+          "definitions": "§ I.1 第 167 页的根基是不同素因子的乘积。三个绝对值的有限上确界就是最大值。",
+          "hypotheses": "非零整数，和为零，三数最大公因数为一。在零和条件下等价于两两互素。",
+          "reviewer": "site-review-bS1zZIlPiITayROXt818OciwQwyGQ0omEtQAUTyyIIs",
+          "scope": "覆盖原刊带符号整数猜想及等价的正整数读法。固定 Formal Conjectures 的 ABC.lean 提供开放目标的范围对照。",
+          "source_statement": "Oesterlé，§ I.3，印刷第 169 页（PDF 第 6 页），猜想 3，式 (14?)。"
+        },
+        "dependencies": "固定 Target.lean 导入 Mathlib，仅定义闭合命题。对应关系采用源码审读，目标准入由题仓 CI 验证。",
+        "domains": "ε 与 C 属于实数。a、b、c 属于整数。高、根基及最大公因数先在自然数中取值。",
+        "evidence": {
+          "audit_sha256": "d4822d0065b568d526b7183c14b861ea62d3204c16fe6d01ad832c4145ca412d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4504ba1a27788ec2ca8d4bbfb4bfd12f7697af2763a95dd971764f6c47a45f8"
+        },
+        "nonvacuity": "(1,1,−2) 符合各项三元组假设，对应正整数例 (1,1,2)。",
+        "preparer": "site-publication-75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
+        "reviewer": "site-review-bS1zZIlPiITayROXt818OciwQwyGQ0omEtQAUTyyIIs",
+        "source_sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
+        "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43"
+      },
+      "source": {
+        "authors": [
+          "David Masser",
+          "Joseph Oesterlé"
+        ],
+        "locator": "Oesterlé, Séminaire Bourbaki, exposé 694 (1988), § I.3, printed p. 169, Conjecture 3, inequality (14?). Radical defined in § I.1, printed p. 167.",
+        "path": "README.md",
+        "prior_credit": "Oesterlé attributes the conjecture to his 1985 discussion with David Masser. Stewart and Tijdeman's 1986 article gives upper and lower bounds for the positive-integer problem. Mochizuki's IUT IV claims the classical conjecture as a special case. Scholze and Stix dispute the underlying argument in IUT III, and Mochizuki rejects their objection. Joshi's 2025 revision presents another claimed argument.",
+        "revision": "75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
+        "sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df"
+      },
+      "state": "ready",
+      "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43"
     }
   }
 }
