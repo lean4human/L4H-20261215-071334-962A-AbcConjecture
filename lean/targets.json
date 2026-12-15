@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43",
       "source": {
-        "revision": "c6888686f0eea79e15d4f62017407b0178ece76a",
+        "revision": "75ca9485cc7a536cf2663d7c6dda1859ba3d12b3",
         "path": "README.md",
-        "sha256": "40d91bcecd871b86b455fe0eadde477f3be4b6501f5476b61c3019af5163ad0b",
+        "sha256": "8104f362037f306cb33ec0c40d0cc63d9ac60727accaa721eb7a8ae4116f16df",
         "authors": [
           "David Masser",
           "Joseph Oesterlé"
