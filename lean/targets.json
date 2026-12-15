@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-071334-962A-AbcConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3dcde431ea3f600d4c1d267f557897ed0eeb13754569bc69a22453db680d0a43",
+      "source": {
+        "revision": "c6888686f0eea79e15d4f62017407b0178ece76a",
+        "path": "README.md",
+        "sha256": "40d91bcecd871b86b455fe0eadde477f3be4b6501f5476b61c3019af5163ad0b",
+        "authors": [
+          "David Masser",
+          "Joseph Oesterlé"
+        ],
+        "locator": "Oesterlé, Séminaire Bourbaki, exposé 694 (1988), § I.3, printed p. 169, Conjecture 3, inequality (14?). Radical defined in § I.1, printed p. 167.",
+        "prior_credit": "Oesterlé attributes the conjecture to his 1985 discussion with David Masser. Stewart and Tijdeman's 1986 article gives upper and lower bounds for the positive-integer problem. Mochizuki's IUT IV claims the classical conjecture as a special case. Scholze and Stix dispute the underlying argument in IUT III, and Mochizuki rejects their objection. Joshi's 2025 revision presents another claimed argument."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\varepsilon>0$, does there exist a real constant $C_\\varepsilon>0$ such that every triple satisfying the assumptions obeys\n$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$\nThe constant may depend on $\\varepsilon$ and is uniform over the triples.",
+          "title": "The abc conjecture",
+          "value": "The conjecture quantifies how addition constrains the distinct prime factors of three integers. The uniform estimate connects Diophantine equations to conductor bounds for elliptic curves, as shown by Oesterlé’s equivalent formulations. A single Lean target lets contributions address the same statement across the signed and positive formulations."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\varepsilon>0$，是否都存在实常数 $C_\\varepsilon>0$，使满足下列假设的每一组三元组都有\n$$\\max\\{|a|,|b|,|c|\\}\\le C_\\varepsilon\\,\\operatorname{rad}(|abc|)^{1+\\varepsilon}\\,?$$\n常数可以依赖于 $\\varepsilon$，且对所有这些三元组统一适用。",
+          "title": "abc 猜想",
+          "value": "猜想给出了整数加法关系对三个整数不同素因子的定量约束。Oesterlé 证明它等价于椭圆曲线的导子估计，从而把丢番图方程与椭圆曲线联系起来。固定一个 Lean 命题，便于在带符号版本和正整数版本之间核对证明或否证所解决的范围。"
+        }
+      }
+    }
+  }
 }
